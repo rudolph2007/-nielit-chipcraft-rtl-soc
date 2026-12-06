@@ -1,0 +1,22 @@
+# Icarus Verilog & Simulation Outputs
+*.out
+*.vvp
+*.vcd
+*.lxt
+*.lxt2
+*.fst
+*.ghw
+
+# Synthesis, STA & Physical Design Logs/Temp Files
+*.log
+*.rpt
+*.tmp
+*.bak
+runs/
+tmp/
+results/
+
+# OS & VS Code Specific
+.DS_Store
+Thumbs.db
+.vscode/

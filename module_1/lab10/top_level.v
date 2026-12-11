@@ -14,5 +14,16 @@ input wire clk,
   reg [7:0]rx_data;
   reg tx_busy;
   reg rx_ready;
+  uart dut(
+    .clk(clk),
+    rstn(rstn),
+    .PWDATA(PWDATA),
+    .PWRITE(PWRITE),
+    .PSEL(PSEL),
+    .PADDR(PADDR),
+    .PENABLE(PENABLE),
+    .PREADY(PREADY),
+    .PRDATA(PRDATA),
+  );
   
 endmodule

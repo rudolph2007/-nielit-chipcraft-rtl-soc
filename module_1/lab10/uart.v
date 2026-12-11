@@ -18,7 +18,7 @@ module uart(
     else begin
       rx_ready=0;
       if(tx_write) begin
-        tx_rag<=tx_data;
+        tx_reg<=tx_data;
         tx_busy<=1;
         rx_data<=tx_data;
         rx_ready<=1;

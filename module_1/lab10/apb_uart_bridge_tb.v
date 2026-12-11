@@ -9,6 +9,15 @@ module apb_uart_bridge_tb;
   reg [31:0] PRDATA;
   reg PREADY;
   apb_uart_bridge dut (
+    .clk(clk),
+    .rstn(rstn),
+    .PWDATA(PWDATA),
+    .PWRITE(PWRITE),
+    .PSEL(PSEL),
+    .PADDR(PADDR),
+    .PENABLE(PENABLE),
+    .PREADY(PREADY),
+    .PRDATA(PRDATA),
     
   );
 endmodule

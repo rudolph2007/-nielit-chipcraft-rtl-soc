@@ -9,5 +9,10 @@ input wire clk,
   output reg [31:0]PRDATA,
   output reg PREADY
   );
+  reg [7:0]tx_data;
+  reg tx_write;
+  reg [7:0]rx_data;
+  reg tx_busy;
+  reg rx_ready;
   
 endmodule

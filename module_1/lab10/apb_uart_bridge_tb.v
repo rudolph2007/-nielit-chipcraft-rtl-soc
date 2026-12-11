@@ -6,8 +6,9 @@ module apb_uart_bridge_tb;
   reg [31:0] PADDR;
   reg  PWRITE;
   reg PENABLE;
-  reg [31:0] PRDATA;
-  reg PREADY;
+  wire [31:0] PRDATA;
+  wire PREADY;
+  reg PSEL;
   top_level dut (
     .clk(clk),
     .rstn(rstn),
@@ -17,7 +18,7 @@ module apb_uart_bridge_tb;
     .PADDR(PADDR),
     .PENABLE(PENABLE),
     .PREADY(PREADY),
-    .PRDATA(PRDATA),
+    .PRDATA(PRDATA)
     
   );
   always #5 clk=~clk;
@@ -54,9 +55,11 @@ module apb_uart_bridge_tb;
     PSEL=0;
     PENABLE=0;
     $display("APB WRITE : ADDR= %h, DATA=%h",addr,data);
+  end
     
   endtask
-    task apb_read(input [31:0]addr); begin
+    task apb_read(input [31:0]addr); 
+    begin
     @(posedge clk)
     PADDR=addr;
     PWRITE=0;
@@ -68,6 +71,7 @@ module apb_uart_bridge_tb;
     PSEL=0;
     PENABLE=0;
       $display("APB READ : ADDR= %h, DATA=%h",addr,PRDATA);
+    end
     
   endtask
       initial begin

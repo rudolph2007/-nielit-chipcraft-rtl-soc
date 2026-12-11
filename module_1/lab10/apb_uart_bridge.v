@@ -9,7 +9,7 @@ module apb_uart_bridge(
   output reg [31:0]PRDATA,
   output reg PREADY
 );
-  reg [7:0]tx_data
+  reg [7:0]tx_data;
   reg tx_write;
   reg [7:0]rx_data;
   reg tx_busy;
@@ -32,7 +32,7 @@ module apb_uart_bridge(
     end
     else begin
       PREADY<=0;
-      tx_write<=0
+      tx_write<=0;
       if(PENABLE&&PSEL) begin
         PREADY=1;
         if(PWRITE) begin

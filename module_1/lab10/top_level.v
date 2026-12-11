@@ -16,7 +16,7 @@ input wire clk,
   reg rx_ready;
   uart dut(
     .clk(clk),
-    rstn(rstn),
+    .rstn(rstn),
     .PWDATA(PWDATA),
     .PWRITE(PWRITE),
     .PSEL(PSEL),

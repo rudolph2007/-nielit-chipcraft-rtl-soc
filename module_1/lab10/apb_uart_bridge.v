@@ -7,7 +7,7 @@ module apb_uart_bridge(
   input wire [31:0]PADDR,
   input wire PENABLE,
   output reg [31:0]PRDATA,
-  output reg PREADY,
+  output reg PREADY
 );
   reg [7:0]tx_data
   reg tx_write;

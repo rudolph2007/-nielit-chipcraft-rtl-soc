@@ -38,4 +38,4 @@ gtkwave wave.vcd
 ```
 
 ## 📸 Sample Waveforms & Layouts
-*(Add screenshots of your GTKWave simulations and OpenLane layouts here as you complete each lab)*
+*(Present in each folder)*

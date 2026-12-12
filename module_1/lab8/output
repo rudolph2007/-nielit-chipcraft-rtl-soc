@@ -1,0 +1,4 @@
+Rx[1] @ 83220000 ns = 3c
+Rx[2] @ 170020000 ns = 2f
+Final data_out = 2f
+PASS: 2 bytes received

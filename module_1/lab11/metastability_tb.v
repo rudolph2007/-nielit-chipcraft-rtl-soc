@@ -4,6 +4,7 @@ module metastability_tb;
   reg clk=0;
   wire sampled;
   always #5 clk=~clk;
+  metastability dut(async_in,clk,sampled);
   initial begin
     $dumpfile("metastability.vcd");
     $dumovars(0.metastability_tb);

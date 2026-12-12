@@ -7,10 +7,10 @@ module metastability_tb;
   metastability dut(async_in,clk,sampled);
   initial begin
     $dumpfile("metastability.vcd");
-    $dumovars(0.metastability_tb);
+    $dumpvars(0,metastability_tb);
     #5 async_in=0;
     #7 async_in=1;
-    #9 aysnc_in=0;
+    #9 async_in=0;
     #6 async_in=1;
     #50 $finish;
   end

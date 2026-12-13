@@ -24,7 +24,7 @@ module simple_timer #(parameter WIDTH =8)(
           count<=count-1;
         end
         else begin
-          running<0;
+          running<=0;
           done<=1;
         end
       end

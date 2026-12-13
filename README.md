@@ -28,7 +28,7 @@ To compile and view waveforms for any module using Icarus Verilog and GTKWave:
 
 ```bash
 # Compile design and testbench
-iverilog -o sim.out <design_file>.v <testbench_file>.v
+iverilog -g2012 -o sim.out <design_file>.v <testbench_file>.v
 
 # Run simulation to generate VCD dump
 vvp sim.out

@@ -1,4 +1,4 @@
-module async_fifo(
+module fifo(
   input wr_clk,rd_clk,
   input wr_rst,rd_rst,
   input wr_en,rd_en,

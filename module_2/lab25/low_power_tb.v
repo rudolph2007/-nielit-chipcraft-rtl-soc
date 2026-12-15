@@ -6,5 +6,17 @@ module low_power_tb;
   reg power_on=0;
   wire [3:0] count_base,count_clk_gate,count_pwr_gate;
   always #5 clk=~clk;
-  counter_base
+  counter_base dut (clk,rst,count_base);
+  counter_clk_gate uut (clk,rst,enable,count_clk_gate);
+  counter_pwr_gate tut (clk,rst,power_on,count_pwr_gate);
+  $dumpfile("low_power.vcd");
+  $dumpvars(0,low_power_tb);
+  initial begin
+  #10 reset =0;
+  #10 enable =1; power_on=1;
+  #30 enable=0;
+  #20 power_on=0;
+  #20 enable =1;power_on=1;
+  #40 $finish;
+  end
 endmodule

@@ -16,8 +16,8 @@ Hands-on RTL design, verification, synthesis, and physical design labs completed
 * `images/` — Simulation waveforms (GTKWave) and layout screenshots
 
 ## 📈 Course Progress
-- [✅] **Module 1:** RTL Design & Functional Verification
-- [ ] **Module 2:** IP Integration & Bus Protocols
+- ✅ **Module 1:** RTL Design & Functional Verification
+- ✅ **Module 2:** IP Integration & Bus Protocols
 - [ ] **Module 3:** CDC & RDC Handling
 - [ ] **Module 4:** Logic Synthesis & Static Timing Analysis (STA)
 - [ ] **Module 5:** Physical Design (Floorplan to Routing)

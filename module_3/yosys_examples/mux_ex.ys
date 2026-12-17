@@ -5,5 +5,5 @@ techmap; opt
 dfflibmap -liberty /home/lab-user/Desktop/bootcamp-files/Tech-pdks/osu018/osu018_stdcells.lib
 abc -liberty /home/lab-user/Desktop/bootcamp-files/Tech-pdks/osu018/osu018_stdcells.lib
 clean
-write_verilog -noattr mini_soc_netlist.v
+write_verilog -noattr mux_netlist.v
 show mux

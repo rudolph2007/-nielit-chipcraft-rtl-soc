@@ -1,0 +1,43 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN simple_and_block ;
+UNITS DISTANCE MICRONS 1000 ;
+
+# Die dimensions: 20.0 um x 20.0 um (in database units)
+DIEAREA ( 0 0 ) ( 20000 20000 ) ;
+
+# Standard cell placement row matching the 10.0 um cell height
+ROW ROW_0 CORE_SITE 0 5000 N DO 6 BY 1 STEP 3200 0 ;
+
+# Primary I/O Pins
+PINS 3 ;
+- in_a + NET net_a + DIRECTION INPUT + USE SIGNAL
+  + LAYER metal2 ( -100 -100 ) ( 100 100 )
+  + PLACED ( 0 8500 ) N ;
+- in_b + NET net_b + DIRECTION INPUT + USE SIGNAL
+  + LAYER metal2 ( -100 -100 ) ( 100 100 )
+  + PLACED ( 0 10500 ) N ;
+- out_y + NET net_y + DIRECTION OUTPUT + USE SIGNAL
+  + LAYER metal2 ( -100 -100 ) ( 100 100 )
+  + PLACED ( 20000 9500 ) N ;
+END PINS
+
+# Placed Standard Cell Instances
+COMPONENTS 1 ;
+- U1 AND2X1 + PLACED ( 6400 5000 ) N ;
+END COMPONENTS
+
+# Signal & Power Nets
+NETS 3 ;
+- net_a ( PIN in_a ) ( U1 A ) ;
+- net_b ( PIN in_b ) ( U1 B ) ;
+- net_y ( U1 Y ) ( PIN out_y ) ;
+END NETS
+
+SPECIALNETS 2 ;
+- vdd ( * vdd ) + USE POWER ;
+- gnd ( * gnd ) + USE GROUND ;
+END SPECIALNETS
+
+END DESIGN

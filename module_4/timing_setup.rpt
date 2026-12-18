@@ -1,0 +1,27 @@
+Startpoint: FF1 (rising edge-triggered flip-flop clocked by clk)
+Endpoint:   FF2 (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type:  max (Setup Analysis)
+
+Point                                    Incr       Path
+-----------------------------------------------------------
+clock clk (rise edge)                    0.000      0.000
+clock network delay (propagated)         0.150      0.150
+FF1/CK (DFFX1)                           0.000      0.150 r
+FF1/Q (DFFX1)                            0.280      0.430 f
+U1/A (AND2X1)                            0.045      0.475 f
+U1/Y (AND2X1)                            0.195      0.670 f
+FF2/D (DFFX1)                            0.035      0.705 f
+data arrival time                                   0.705
+
+clock clk (rise edge)                   10.000     10.000
+clock network delay (propagated)         0.140     10.140
+clock uncertainty                       -0.100     10.040
+FF2/CK (DFFX1)                           0.000     10.040 r
+library setup time                      -0.120      9.920
+data required time                                  9.920
+-----------------------------------------------------------
+data required time                                  9.920
+data arrival time                                  -0.705
+-----------------------------------------------------------
+slack (MET)                                         9.215

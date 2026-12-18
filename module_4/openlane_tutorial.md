@@ -1,6 +1,6 @@
 # OpenLane v1.0.2 RTL-to-GDS Flow Guide (`sky130A`)
 
-Complete step-by-step instructions to create, configure, run, and verify a design in OpenLane.
+Complete step-by-step instructions to create, configure, run, and verify a design in OpenLane—including KLayout GDS inspection and SPEF parasitic verification.
 
 ---
 
@@ -131,6 +131,8 @@ All generated files are stored under `designs/decoder/runs/RUN_<timestamp>/`.
 | Path | Description |
 | :--- | :--- |
 | `results/final/gds/decoder.gds` | Final GDSII physical layout |
+| `results/final/spef/decoder.spef` | Nominal RC parasitic extraction file |
+| `results/final/spef/multicorner/` | Min/Max/Nom corner SPEF files |
 | `reports/manufacturability.rpt` | DRC, LVS, and antenna violation summary |
 | `reports/metrics.csv` | Area, standard cell count, wirelength, and timing metrics |
 | `logs/synthesis/linter.log` | Verilator syntax/lint diagnostics |
@@ -149,7 +151,46 @@ klayout ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/results/fin
 
 ---
 
-## 6. Quick Troubleshooting
+## 6. Inspect Generated SPEF Parasitic Files
+
+OpenLane extracts parasitic resistance and capacitance (`*CAP`, `*RES`) after detailed routing.
+
+### Locate Nominal & Multicorner SPEF Files
+```bash
+# Check nominal SPEF and multicorner folder
+ls -lh ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/results/final/spef/
+
+# Check min/max corner SPEF files
+ls -lh ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/results/final/spef/multicorner/
+```
+
+### View SPEF Contents
+```bash
+# View header, units (*T_UNIT, *C_UNIT, *R_UNIT), and *NAME_MAP
+head -n 50 ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/results/final/spef/decoder.spef
+
+# View RC parasitic blocks (*D_NET, *CONN, *CAP, *RES) for routed nets
+grep -A 15 "^\*D_NET" ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/results/final/spef/decoder.spef | head -n 45
+
+# Browse the full file interactively (press 'q' to exit)
+less ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/results/final/spef/decoder.spef
+```
+
+### Analyze Extracted Nets & Capacitances
+```bash
+# Count total extracted nets
+grep -c "^\*D_NET" ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/results/final/spef/decoder.spef
+
+# List top 10 nets by total lumped capacitance
+grep "^\*D_NET" ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/results/final/spef/decoder.spef | sort -k3 -nr | head -n 10
+
+# Check OpenROAD RC extraction (rcx) logs
+cat ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/logs/routing/*rcx*.log
+```
+
+---
+
+## 7. Quick Troubleshooting
 
 | Error | Cause | Fix |
 | :--- | :--- | :--- |

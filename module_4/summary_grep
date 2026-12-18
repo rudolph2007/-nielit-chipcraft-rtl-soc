@@ -1,0 +1,13 @@
+# List the top 10 nets by total capacitance
+grep "^\*D_NET" ~/chipcraft_project/labs/openlane/designs/decoder/runs/RUN_*/results/final/spef/decoder.spef | sort -k3 -nr | head -n 10
+55
+*D_NET *24 0.0140255
+*D_NET *25 0.0127881
+*D_NET *23 0.0122901
+*D_NET *26 0.0118092
+*D_NET *51 0.0114816
+*D_NET *49 0.00965602
+*D_NET *38 0.00922822
+*D_NET *52 0.00866094
+*D_NET *44 0.00597926
+*D_NET *47 0.00597719

@@ -1,0 +1,19 @@
+# 1. Initialize design workspace
+/openlane/flow.tcl -design ~/chipcraft_project/labs/rtl_to_gdsii/fd
+/openlane/flow.tcl -interactive
+prep -design /home/lab-user/chipcraft_project/labs/rtl_to_gdsii/fd
+
+# 2. Run each stage step-by-step
+run_synthesis
+run_floorplan
+run_placement
+run_cts
+run_routing
+
+# 3. Run signoff & GDSII generation
+run_magic
+run_magic_drc
+run_magic_spice_export 
+run_klayout
+run_lvs
+run_antenna_check

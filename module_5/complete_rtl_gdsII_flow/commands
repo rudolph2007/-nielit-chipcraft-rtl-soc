@@ -17,3 +17,21 @@ run_magic_spice_export
 run_klayout
 run_lvs
 run_antenna_check
+
+# 1. Package final views (GDS, LEF, DEF, SPEF, Verilog) and generate manufacturability & metrics reports
+save_final_views
+generate_final_summary_report
+
+# 2. Exit the OpenLane interactive shell back to bash
+exit
+
+# Confirm final GDSII, Verilog, DEF, and SPEF views were saved
+ls -lh runs/RUN_2026.12.21_06.25.35/results/final/gds/
+ls -lh runs/RUN_2026.12.21_06.25.35/results/final/spef/
+
+# Check individual signoff reports (DRC, LVS, Antenna)
+ls -lh runs/RUN_2026.12.21_06.25.35/reports/signoff/
+
+# Open your final GDSII layout in KLayout
+klayout runs/RUN_2026.12.21_06.25.35/results/final/gds/fd.gds
+

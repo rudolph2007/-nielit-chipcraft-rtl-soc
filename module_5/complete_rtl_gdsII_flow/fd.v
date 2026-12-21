@@ -18,4 +18,4 @@ module fd(
     neg_cnt<=0;
   else neg_cnt<=neg_cnt+1;
   assign clk_out=(pos_cnt==2)|(neg_cnt==2);
-endmodule
+endmodule 

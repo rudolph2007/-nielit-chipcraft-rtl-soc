@@ -5,7 +5,7 @@ module spm(clk,rst,x,y,p);
   input [size-1:0] x;
   output p;
   wire [size-1:1] pp;
-  wire [size-1:0] xy;
+  wire [size-1:0] xy; 
 
   genvar i;
   CSADD csa0(.clk(clk),.rst(rst),.x(x[0]&y),.y(pp[1]),.sum(p));

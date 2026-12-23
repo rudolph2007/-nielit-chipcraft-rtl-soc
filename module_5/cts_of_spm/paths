@@ -3,3 +3,8 @@ lab-user@edtech-lab:~/OpenLaneUser/designs/spm/runs/RUN_2026.12.23_06.13.49/resu
 
 # Path of merged.no.lef
 lab-user@edtech-lab:~/OpenLaneUser/designs/spm/runs/RUN_2026.12.23_06.13.49/tmp$
+
+# run all files combined
+in spm.def path run
+klayout -rm /tmp/load_def.rb &
+

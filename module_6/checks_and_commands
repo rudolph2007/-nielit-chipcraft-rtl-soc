@@ -1,0 +1,11 @@
+#check if installed
+verilator --version
+gtkwave --version
+riscv32-unknown-elf-gcc --version
+
+# Searching where located
+ find ~ -iname "*picorv32*" 2>/dev/null
+unzip picorv32_soc_new.zip # (to extract picorv32_soc file)
+
+# To run programme and see output
+  make pico ( in this file path ~/home/lab-user/Desktop/bootcamp-files/picorv32_soc_new)

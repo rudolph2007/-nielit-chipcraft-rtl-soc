@@ -1,0 +1,7 @@
+# Path for getting klayout floorplan
+lab-user@edtech-lab:~/OpenLaneUser/designs/spm/runs/RUN_2026.12.23_04.42.00/results/placement$
+klayout spm.def
+
+# Path for getting placement
+lab-user@edtech-lab:~/OpenLaneUser/designs/spm/runs/RUN_2026.12.23_04.42.00/tmp$ klayout merged.nom.lef spm.def
+(check accordingly which recent RUN to use)
